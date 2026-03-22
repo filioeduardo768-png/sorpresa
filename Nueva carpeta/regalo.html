@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Noemi 🌼</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at center, #0b1d3a, #000814);
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fondo estrellado */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#ffffff55 1px, transparent 1px);
+  background-size: 25px 25px;
+  animation: moveStars 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 100px 100px; }
+}
+
+/* Contenedor centrado */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+/* Texto principal */
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+/* Botones */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border-radius: 25px;
+  background: #ffd60a;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+button.fade-out {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Imagen principal */
+.img-final {
+  width: 220px;
+  max-width: 80%;
+  margin: 20px auto;
+  border-radius: 20px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.8s ease;
+}
+
+.img-final.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Nombre animado */
+.name {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ffd60a;
+  margin-top: 15px;
+  display: none;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ffd60a; }
+  to { text-shadow: 0 0 30px #fff176; }
+}
+
+/* Flores flotando */
+.flores {
+  position: fixed;
+  pointer-events: none;
+  background-image: url('img/flor-pequeña.png');
+  background-size: cover;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: floatFlower linear infinite;
+}
+
+@keyframes floatFlower {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+  <h1 id="text">Para ti, NOEMI 🌼<br>No te traje flores… pero hice algo mejor.</h1>
+  <div id="buttons"></div>
+  <img id="img" src="img/flores.jpg" class="img-final">
+  <div id="name" class="name"></div>
+</div>
+
+<script>
+let score = 0;
+
+// Botones interactivos
+function setButtons(options) {
+  const btnDiv = document.getElementById("buttons");
+  btnDiv.innerHTML = "";
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.innerText = opt.text;
+    btn.onclick = () => {
+      document.querySelectorAll("button").forEach(b => b.classList.add("fade-out"));
+      setTimeout(() => opt.action(), 400);
+    };
+    btnDiv.appendChild(btn);
+  });
+}
+
+// Nombre letra por letra
+function showName(nameText) {
+  const nameDiv = document.getElementById("name");
+  nameDiv.style.display = "block";
+  nameDiv.innerHTML = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    nameDiv.innerHTML += nameText[i];
+    i++;
+    if (i >= nameText.length) clearInterval(interval);
+  }, 250);
+}
+
+// Crear flores flotando
+function createFlower() {
+  const flower = document.createElement("div");
+  flower.className = "flores";
+  const size = 20 + Math.random()*30; // tamaño aleatorio
+  flower.style.width = size + "px";
+  flower.style.height = size + "px";
+  flower.style.left = Math.random()*100 + "vw";
+  flower.style.animationDuration = (3 + Math.random()*4) + "s"; // velocidad aleatoria
+  document.body.appendChild(flower);
+  setTimeout(() => flower.remove(), 8000);
+}
+setInterval(createFlower, 300);
+
+// Flujo de mensajes interactivos
+function next1() {
+  document.getElementById("text").innerHTML = "¿Puedo robarte unos segundos? ⏳";
+  setButtons([
+    {text: "Va 💛", action: () => {score++; next2a();}},
+    {text: "Depende...", action: next2b}
+  ]);
+}
+
+function next2a() {
+  document.getElementById("text").innerHTML = "Sabía que dirías que sí 😌";
+  setTimeout(next3, 1200);
+}
+
+function next2b() {
+  document.getElementById("text").innerHTML = "Igual lo intentaré 😅";
+  setTimeout(next3, 1200);
+}
+
+function next3() {
+  document.getElementById("text").innerHTML = "¿Qué te gusta más?";
+  setButtons([
+    {text: "Flores 🌼", action: () => {score++; next4a();}},
+    {text: "Estrellas 🌌", action: next4b}
+  ]);
+}
+
+function next4a() {
+  document.getElementById("text").innerHTML = "Las cosas simples… son especiales 🌼";
+  setTimeout(next5, 1200);
+}
+
+function next4b() {
+  document.getElementById("text").innerHTML = "Tienes algo diferente 🌌";
+  setTimeout(next5, 1200);
+}
+
+function next5() {
+  document.getElementById("text").innerHTML = "Última decisión…";
+  setButtons([
+    {text: "Me quedo 💛", action: () => {score++; final();}},
+    {text: "Me voy...", action: final}
+  ]);
+}
+
+// Final con nombre animado y vibración
+function final() {
+  document.getElementById("buttons").innerHTML = "";
+  document.getElementById("img").classList.add("show");
+
+  if(score >= 2){
+    document.getElementById("text").innerHTML = "No son solo flores… eres tú lo especial 🌼✨";
+    showName("NOEMI 💛");
+    if(navigator.vibrate){ navigator.vibrate([300,150,300,150,600]); }
+  } else {
+    document.getElementById("text").innerHTML = "Fue algo sencillo… pero sincero 💛";
+  }
+}
+
+// Inicio
+setButtons([{text: "Abrir 🌼", action: next1}]);
+</script>
+
+</body>
+</html>
